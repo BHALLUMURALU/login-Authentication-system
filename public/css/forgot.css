@@ -1,0 +1,140 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing: border-box;
+  font-family: 'poppins',sans-serif;
+
+}
+body{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-image:  linear-gradient(to right, #4b6cb7 0%, #1f355f  45%);
+  background-position:center;
+  background-size: cover;
+}
+.wrapper{   
+position: relative;
+width: 400px; 
+height: 400px; 
+background-color: #ffffff;
+border: solid rgb(255, 255, 255);
+backdrop-filter: blur(3px);
+color: #000000;  
+border-radius: 12px;
+
+height: 650px;
+box-shadow: 0 0 3px  rgb(0, 0, 0);
+}
+
+.wrapper .input-box{
+   position: relative; 
+   width: 80%;
+   height:40px;
+   margin:17px 0;
+   left: 40px;
+   top: 180px;
+ }
+
+.input-box input{
+ 
+   width: 100%;
+   height: 100%;
+   background:transparent;
+   border: none;
+   outline: none;
+   border: 1px solid rgba(255,255,255,.2);
+   border-radius: 20px;
+   color: #000000;
+   padding: 20px 45px 20px 20px;
+   border-color: black;
+   cursor: text;
+ 
+}
+
+.input-box input::placeholder{
+   position: relative;
+   color: #000000;
+   opacity: .5;
+   left: 0px;
+   cursor: pointer;
+}
+
+.input-box i{
+   position: absolute;
+   right: 10px;
+   top: 30%;
+   transform: translate(-50%);
+   font-size: 20px;
+} 
+
+.submit button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  background-color: #007bff;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.submit button:hover {
+  background-color: #0056b3;
+}
+.submit button{
+  background-image:  linear-gradient(to right, #4b6cb7 0%, #192f5b  51%, #4b6cb7  100%);
+  margin: 10px;
+  padding: 15px 45px;
+  text-align: center;
+  text-transform: uppercase;
+  transition: 0.5s;
+  background-size: 200% auto;
+  color: white;            
+ width:60%;
+  border-radius: 18px;
+  display: block;
+  position: absolute;
+  right: 65px;
+  top: 310px;
+  border: none;
+  cursor: pointer;
+}  
+
+.submit button:hover {
+  background-position: right center;
+  color: #fff;
+  text-decoration: none;
+}
+.submit1 button{
+  background-image:  linear-gradient(to right, #4b6cb7 0%, #192f5b  51%, #4b6cb7  100%);
+  margin: 10px;
+  padding: 15px 45px;
+  text-align: center;
+  text-transform: uppercase;
+  transition: 0.5s;
+  background-size: 200% auto;
+  color: white;            
+ width:60%;
+  border-radius: 18px;
+  display: block;
+  position: absolute;
+  right: 65px;
+  top: 260px;
+  border: none;
+  cursor: pointer;
+}  
+
+.submit1 button:hover {
+  background-position: right center;
+  color: #fff;
+  text-decoration: none;
+}
+
+.error-msg {
+    display: block;
+    color: #e53e3e;
+    font-size: 11px;
+    margin-top: 22px;
+    margin-left: 10px;
+}

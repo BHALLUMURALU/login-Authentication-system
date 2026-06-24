@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Dashboard</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(to right, #4b6cb7 0%, #1f355f 45%);
+            background-position: center;
+            background-size: cover;
+        }
+
+        .wrapper {
+            position: relative;
+            width: 400px;
+            height: 650px;
+            background-color: #ffffff;
+            border: solid rgb(255, 255, 255);
+            backdrop-filter: blur(10px);
+            color: #000000;
+            border-radius: 12px;
+            padding: 30px 40px;
+            box-shadow: 0 0 2px rgb(0, 0, 0);
+        }
+
+        .wrapper h1 {
+            font-size: 32px;
+            text-align: center;
+            color: #000000;
+            font-family: 'Arial Narrow Bold';
+            margin-bottom: 10px;
+        }
+
+        .welcome-text {
+            text-align: center;
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 6px;
+        }
+
+        .welcome-text span {
+            font-weight: bold;
+            color: #1f355f;
+        }
+
+        
+        .info-box {
+            position: relative;
+            width: 100%;
+            margin: 20px 0;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            height: 45px;
+            border: 1px solid rgb(0, 0, 0);
+            border-radius: 40px;
+            padding: 0px 20px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #000;
+        }
+
+        .info-row i {
+            font-size: 18px;
+            margin-right: 10px;
+            color: #1f355f;
+        }
+
+        .info-row span {
+            color: #000;
+            opacity: 0.8;
+        }
+
+        
+        .status-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 45px;
+            border: 1px solid rgb(0, 0, 0);
+            border-radius: 40px;
+            padding: 0px 20px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: green;
+            font-weight: 600;
+        }
+
+        
+        .logout-button button {
+            background-image: linear-gradient(to right, #4b6cb7 0%, #192f5b 51%, #4b6cb7 100%);
+            margin: 10px;
+            padding: 15px 45px;
+            text-align: center;
+            text-transform: uppercase;
+            transition: 0.5s;
+            background-size: 200% auto;
+            color: white;
+            width: 90%;
+            border-radius: 18px;
+            display: block;
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .logout-button button:hover {
+            background-position: right center;
+            color: #fff;
+            text-decoration: none;
+        }
+
+     
+        .user-icon {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .user-icon i {
+            font-size: 70px;
+            color: #1f355f;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+
+       
+        <div class="user-icon">
+            <i class='bx bxs-user-circle'></i>
+        </div>
+
+       
+        <h1>Dashboard</h1>
+
+       
+        <p class="welcome-text">Welcome, <span id="user-name">...</span> 👋</p>
+
+        
+        <div class="info-box">
+
+            <div class="info-row">
+                <i class='bx bxs-user'></i>
+                <span id="info-name">Loading...</span>
+            </div>
+
+            <div class="info-row">
+                <i class='bx bxs-envelope'></i>
+                <span id="info-email">Loading...</span>
+            </div>
+
+            <div class="status-box">
+                 Authenticated
+            </div>
+
+        </div>
+
+       
+        <div class="logout-button">
+            <button onclick="logout()">
+                <i class='bx bx-log-out'></i> Logout
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        async function verifyToken() {
+            const token = localStorage.getItem('authToken');
+
+            if (!token) {
+                window.location.href = '/login';
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/dashboard', {
+                    method: 'GET',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    localStorage.clear();
+                    window.location.href = '/login';
+                    return;
+                }
+
+                
+                document.getElementById('user-name').textContent  = data.user.name;
+                document.getElementById('info-name').textContent  = data.user.name;
+                document.getElementById('info-email').textContent = data.user.email;
+
+            } catch (error) {
+                console.error('Auth error:', error);
+                window.location.href = '/login';
+            }
+        }
+
+        function logout() {
+            localStorage.clear();
+            window.location.href = '/login';
+        }
+
+        verifyToken();
+    </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forgot Password</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="css/forgot.css">
+</head>
+<body>
+    <div class="wrapper">      
+        <form id="forgot-password-form">
+            <div class="input-box">
+                <input type="email" id="email" placeholder="Enter E-mail" name="email" required>
+                <i class='bx bxs-envelope'></i>
+                <span class="error-msg" id="emailError"></span>
+            </div>
+            <div class="submit1">
+                <button type="submit">Reset Password</button>
+            </div>
+        </form>
+        <div id="reset-fields" style="display: none;">
+            <form id="reset-form">
+                <div class="input-box"> 
+                    <input type="password" id="new-password" placeholder="New Password" name="newPassword" required>
+                    <i class='bx bxs-lock'></i>
+                    <span class="error-msg" id="newPasswordError"></span>
+                </div>
+                <div class="input-box">
+                    <input type="password" id="confirm-password" placeholder="Confirm Password" name="confirmPassword" required>
+                    <i class='bx bxs-lock'></i>
+                    <span class="error-msg" id="confirmPasswordError"></span>
+                </div>
+                <div class="submit">
+                    <button type="submit">Update Password</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="js/forgot.js" defer></script>  
+</body>
+</html>
